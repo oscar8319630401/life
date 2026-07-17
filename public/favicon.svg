@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b2230"/>
+      <stop offset="100%" stop-color="#0e1116"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <!-- 5H를 상징하는 5개의 링(축)이 하나로 겹친 별 배치 -->
+  <g fill="none" stroke-width="4.5" stroke-linecap="round">
+    <circle cx="32" cy="20" r="9.5" stroke="#5ec26a"/>
+    <circle cx="43.4" cy="28.3" r="9.5" stroke="#3fa7d6"/>
+    <circle cx="39" cy="41.6" r="9.5" stroke="#f5b940"/>
+    <circle cx="25" cy="41.6" r="9.5" stroke="#a071e8"/>
+    <circle cx="20.6" cy="28.3" r="9.5" stroke="#ef6f8e"/>
+  </g>
+  <!-- 가운데 체크: 매일 체크하는 앱 -->
+  <circle cx="32" cy="33" r="8.5" fill="#0e1116"/>
+  <path d="M27.5 33.3 L30.7 36.5 L37 29.5" fill="none" stroke="#e9edf2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
