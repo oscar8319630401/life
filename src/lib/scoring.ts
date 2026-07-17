@@ -34,7 +34,9 @@ export function axisScore(
         else s = Math.max(0.6, 1 - (e.sleep - sleepMax) * 0.1)
         parts.push(s)
       }
-      if (e.exercised != null) parts.push(e.exercised ? 1 : 0)
+      // 운동: 새 방식(분)이 있으면 그걸, 없으면 구버전 토글을 본다. 60분이면 만점.
+      if (e.exerciseMin != null) parts.push(Math.min(1, e.exerciseMin / 60))
+      else if (e.exercised != null) parts.push(e.exercised ? 1 : 0)
       if (e.water != null) parts.push(Math.min(1, e.water / HEALTH_TARGET.waterCups))
       if (e.steps != null) parts.push(Math.min(1, e.steps / stepGoal))
       return parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : null
@@ -96,6 +98,7 @@ export function hasEntry(e: DayEntry | undefined): boolean {
     Object.values(e.habits).some(Boolean) ||
     e.sleep != null ||
     e.exercised != null ||
+    e.exerciseMin != null ||
     e.water != null ||
     e.steps != null ||
     e.mood != null ||

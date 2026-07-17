@@ -276,6 +276,35 @@ textarea {
   max-width: 90px;
 }
 
+/* 운동 시간 세그먼트 (30분 × 6 = 최대 3시간) */
+.ex-track {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+}
+.ex-seg {
+  flex: 1;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  transition: 0.15s;
+}
+.ex-seg.on {
+  background: #3fa7d6;
+  border-color: #3fa7d6;
+}
+.stepper > button:disabled {
+  opacity: 0.35;
+}
+/* 운동 스텝퍼(−30분/+30분)만 넓게. 물·독서의 −/+ 정사각형은 그대로 */
+.stepper:has(.ex-track) > button {
+  font-size: 12px;
+  padding: 0 8px;
+  min-width: 58px;
+  width: auto;
+}
+
 .mood-row {
   display: flex;
   justify-content: space-between;

@@ -14,7 +14,8 @@ export interface DayEntry {
   spend?: number // 오늘 쓴 돈
   // Health
   sleep?: number // 수면 시간
-  exercised?: boolean
+  exercised?: boolean // (구버전 호환) 운동 여부 토글
+  exerciseMin?: number // 운동 시간(분). 30분 단위, 최대 180
   water?: number // 물(컵)
   steps?: number // 걸음수 (직접 입력 또는 앱 내 걷기 측정 누적)
   // Happy

@@ -10,6 +10,14 @@ import WalkCounter from './WalkCounter'
  * 입력은 전부 탭/슬라이더라 키보드 없이 30초 안에 끝난다.
  */
 
+/** 분 → "1시간 30분" 표기 (0/미입력이면 —) */
+function fmtDuration(min: number | undefined): string {
+  if (!min) return '—'
+  const h = Math.floor(min / 60)
+  const m = min % 60
+  return [h ? `${h}시간` : '', m ? `${m}분` : ''].filter(Boolean).join(' ')
+}
+
 function Ring({ value, color, emoji }: { value: number | null; color: string; emoji: string }) {
   const r = 15
   const c = 2 * Math.PI * r
@@ -143,14 +151,30 @@ export default function Today({ day }: { day: DayId }) {
             style={{ accentColor: '#3fa7d6' }}
           />
         </label>
-        <div className="toggle-row">
-          <button
-            className={`big-toggle ${e.exercised ? 'on' : ''}`}
-            onClick={() => patch(day, { exercised: !e.exercised })}
-          >
-            🏃 운동했어요
-          </button>
-        </div>
+        <label className="field">
+          <span>
+            🏃 운동 <b>{fmtDuration(e.exerciseMin)}</b>
+          </span>
+          <div className="stepper">
+            <button
+              onClick={() => patch(day, { exerciseMin: Math.max(0, (e.exerciseMin ?? 0) - 30) })}
+              disabled={(e.exerciseMin ?? 0) <= 0}
+            >
+              −30분
+            </button>
+            <div className="ex-track">
+              {[30, 60, 90, 120, 150, 180].map((m) => (
+                <span key={m} className={`ex-seg ${(e.exerciseMin ?? 0) >= m ? 'on' : ''}`} />
+              ))}
+            </div>
+            <button
+              onClick={() => patch(day, { exerciseMin: Math.min(180, (e.exerciseMin ?? 0) + 30) })}
+              disabled={(e.exerciseMin ?? 0) >= 180}
+            >
+              +30분
+            </button>
+          </div>
+        </label>
         <label className="field">
           <span>
             물 <b>{e.water ?? 0}컵</b> / {HEALTH_TARGET.waterCups}컵
